@@ -1,476 +1,701 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>This comes to you BEZA</title>
+```
+<title>This Comes To You, BEZA ❤️</title>
 
-    <style>
+<style>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+    /* =========================
+       GENERAL RESET
+    ========================= */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+
+    /* =========================
+       BODY
+    ========================= */
+
+    body {
+        font-family: Georgia, serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: white;
+        text-align: center;
+        min-height: 100vh;
+        padding: 30px 15px;
+    }
+
+
+    /* =========================
+       MAIN CONTAINER
+    ========================= */
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+    }
+
+
+    /* =========================
+       HEART
+    ========================= */
+
+    .heart {
+        font-size: 75px;
+        animation: heartbeat 1.5s infinite;
+    }
+
+
+    /* =========================
+       HEADINGS AND INTRO
+    ========================= */
+
+    h1 {
+        font-size: 45px;
+        margin: 15px 0;
+    }
+
+    .intro {
+        font-size: 20px;
+        line-height: 1.7;
+        margin-bottom: 30px;
+    }
+
+
+    /* =========================
+       DESCRIPTION
+    ========================= */
+
+    .description {
+        background: rgba(255, 255, 255, 0.18);
+        padding: 30px;
+        border-radius: 25px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .description h2 {
+        margin-bottom: 15px;
+    }
+
+    .description p {
+        font-size: 19px;
+        line-height: 1.8;
+    }
+
+
+    /* =========================
+       BUTTONS
+    ========================= */
+
+    .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin: 30px 0;
+    }
+
+    button {
+        border: none;
+        padding: 15px 22px;
+        border-radius: 30px;
+        background: white;
+        color: #ff4f81;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.08);
+        background: #ffe4ec;
+    }
+
+
+    /* =========================
+       SECTIONS
+    ========================= */
+
+    .section {
+        display: none;
+        background: rgba(255, 255, 255, 0.18);
+        padding: 30px;
+        border-radius: 25px;
+        margin-top: 25px;
+        animation: appear 1s ease;
+    }
+
+    .section h2 {
+        margin-bottom: 20px;
+    }
+
+    .section p {
+        font-size: 20px;
+        line-height: 1.8;
+    }
+
+
+    /* =========================
+       MEMORIES
+    ========================= */
+
+    .memories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .memories img,
+    .memories video {
+        width: 100%;
+        border-radius: 18px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+
+    /* =========================
+       OPTIONAL MESSAGES
+    ========================= */
+
+    .optional {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 20px;
+        border-radius: 20px;
+        margin-top: 20px;
+    }
+
+    .optional button {
+        margin: 8px;
+    }
+
+    .choice-message {
+        display: none;
+        margin-top: 20px;
+        font-size: 20px;
+        line-height: 1.7;
+    }
+
+
+    /* =========================
+       PROPOSAL SECTION
+    ========================= */
+
+    .hidden-section {
+        display: none;
+    }
+
+    .proposal-question {
+        font-size: 24px;
+        font-weight: bold;
+        line-height: 1.5;
+        margin: 20px auto;
+        max-width: 700px;
+    }
+
+    .hidden-message {
+        display: none;
+        margin: 25px auto;
+        padding: 25px;
+        max-width: 600px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.18);
+        text-align: center;
+    }
+
+    textarea {
+        width: 80%;
+        min-height: 100px;
+        margin: 15px auto;
+        padding: 12px;
+        display: block;
+        border: none;
+        border-radius: 12px;
+        resize: vertical;
+        font-family: inherit;
+        font-size: 16px;
+    }
+
+    #proposal button {
+        margin: 10px;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+        margin-top: 40px;
+        font-size: 18px;
+    }
+
+
+    /* =========================
+       ANIMATIONS
+    ========================= */
+
+    @keyframes heartbeat {
+
+        0%,
+        100% {
+            transform: scale(1);
         }
 
-        body {
-            font-family: Georgia, serif;
-            background: linear-gradient(135deg, #ff758c, #ff7eb3);
-            color: white;
-            text-align: center;
-            min-height: 100vh;
-            padding: 30px 15px;
+        50% {
+            transform: scale(1.2);
+        }
+    }
+
+    @keyframes appear {
+
+        from {
+            opacity: 0;
+            transform: translateY(20px);
         }
 
-        .container {
-            max-width: 900px;
-            margin: auto;
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .floating-heart {
+        position: fixed;
+        bottom: -30px;
+        font-size: 25px;
+        animation: floatUp 6s linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+
+        from {
+            transform: translateY(0);
+            opacity: 1;
         }
 
-        .heart {
-            font-size: 75px;
-            animation: heartbeat 1.5s infinite;
+        to {
+            transform: translateY(-110vh);
+            opacity: 0;
         }
+    }
 
-        h1 {
-            font-size: 45px;
-            margin: 15px 0;
-        }
-
-        .intro {
-            font-size: 20px;
-            line-height: 1.7;
-            margin-bottom: 30px;
-        }
-
-        .description {
-            background: rgba(255,255,255,0.18);
-            padding: 30px;
-            border-radius: 25px;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .description h2 {
-            margin-bottom: 15px;
-        }
-
-        .description p {
-            font-size: 19px;
-            line-height: 1.8;
-        }
-
-        .buttons {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-            margin: 30px 0;
-        }
-
-        button {
-            border: none;
-            padding: 15px 22px;
-            border-radius: 30px;
-            background: white;
-            color: #ff4f81;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        button:hover {
-            transform: scale(1.08);
-            background: #ffe4ec;
-        }
-
-        .section {
-            display: none;
-            background: rgba(255,255,255,0.18);
-            padding: 30px;
-            border-radius: 25px;
-            margin-top: 25px;
-            animation: appear 1s ease;
-        }
-
-        .section h2 {
-            margin-bottom: 20px;
-        }
-
-        .section p {
-            font-size: 20px;
-            line-height: 1.8;
-        }
-
-        .memories {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .memories img,
-        .memories video {
-            width: 100%;
-            border-radius: 18px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-        }
-
-        .optional {
-            background: rgba(255,255,255,0.15);
-            padding: 20px;
-            border-radius: 20px;
-            margin-top: 20px;
-        }
-
-        .optional button {
-            margin: 8px;
-        }
-
-        .choice-message {
-            display: none;
-            margin-top: 20px;
-            font-size: 20px;
-            line-height: 1.7;
-        }
-
-        footer {
-            margin-top: 40px;
-            font-size: 18px;
-        }
-
-        @keyframes heartbeat {
-
-            0%, 100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.2);
-            }
-
-        }
-
-        @keyframes appear {
-
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-        }
-
-        .floating-heart {
-            position: fixed;
-            bottom: -30px;
-            font-size: 25px;
-            animation: floatUp 6s linear forwards;
-            pointer-events: none;
-        }
-
-        @keyframes floatUp {
-
-            from {
-                transform: translateY(0);
-                opacity: 1;
-            }
-
-            to {
-                transform: translateY(-110vh);
-                opacity: 0;
-            }
-
-        }
-
-    </style>
+</style>
+```
 
 </head>
 
 <body>
 
-    <div class="container">
+```
+<div class="container">
 
-        <div class="heart">❤️</div>
+    <!-- HEADER -->
 
-        <h1>My babyy Beza</h1>
+    <div class="heart">❤️</div>
 
-        <p class="intro">
-            its gonna become a year with you . Just remaining 1month and 10days 
-            BEZA you have become one person whoincredibly special to me. 💕
+    <h1>My Babyy Beza ❤️</h1>
+
+    <p class="intro">
+        It's gonna become a year with you.
+        Just 1 month and 10 days remaining.
+        BEZA, you have become one person who is incredibly special to me. 💕
+    </p>
+
+
+    <!-- ONE YEAR DESCRIPTION -->
+
+    <div class="description">
+
+        <h2>Our One Year Together ❤️</h2>
+
+        <p>
+            On 28th August 2025, our story began.
+            Since then, we have shared beautiful moments,
+            laughs, conversations, memories, and moments
+            that I will always keep close to my heart.
         </p>
 
-
-        <!-- ONE YEAR DESCRIPTION -->
-
-        <div class="description">
-
-            <h2>Our One Year Together ❤️</h2>
-
-            <p>
-                One year ago, our story began.
-                Since then, we have shared beautiful moments,
-                laughs, conversations, memories, and moments
-                that I will always keep close to my heart.
-            </p>
-
-            <br>
-
-            <p>
-                This year has not just been about time passing.
-                It has been about the moments we created together.
-                And honestly, I am grateful that you became
-                part of my story. ❤️
-            </p>
-
-        </div>
-
-
-        <!-- BUTTONS -->
-
-        <div class="buttons">
-
-            <button onclick="showSection('memories')">
-                📸 Reveal Our Memories
-            </button>
-
-            <button onclick="showSection('mainMessage')">
-                💌 Reveal My Main Message
-            </button>
-
-            <button onclick="showSection('optionalMessage')">
-                ✨ Open An Optional Message
-            </button>
-
-        </div>
-
-
-        <!-- MEMORIES -->
-
-        <div id="memories" class="section">
-
-            <h2>Our Memories 📸🎥❤️</h2>
-
-            <p>
-                Every picture and every video holds a little piece
-                of our story.
-            </p>
-
-            <div class="memories">
-
-                <!-- PHOTO 1 -->
-
-                <img src="photo1.jpg" alt="Our Memory">
-
-                <!-- PHOTO 2 -->
-
-                <img src="photo2.jpg" alt="Our Memory">
-
-                <!-- PHOTO 3 -->
-
-                <img src="photo3.jpg" alt="Our Memory">
-
-                <!-- VIDEO -->
-
-                <video controls>
-
-                    <source src="video1.mp4" type="video/mp4">
-
-                    Your browser does not support video.
-
-                </video>
-
-            </div>
-
-        </div>
-
-
-        <!-- MAIN MESSAGE -->
-
-        <div id="mainMessage" class="section">
-
-            <h2>My Message To You 💌</h2>
-
-            <p>
-                I honestly don't know where life will take us,
-                but I want you to know that this past year
-                has meant a lot to me.
-            </p>
-
-            <br>
-
-            <p>
-                Thank you for every smile,
-                every conversation,
-                every memory,
-                and every moment we have shared.
-            </p>
-
-            <br>
-
-            <p>
-                You became someone incredibly special to me,
-                and I hope you know how much you mean to me.
-            </p>
-
-            <br>
-
-            <h2>
-                Happy One Year Anniversary, My Love ❤️🥹
-            </h2>
-
-        </div>
-
-
-        <!-- OPTIONAL MESSAGE -->
-
-        <div id="optionalMessage" class="section">
-
-            <h2>Choose One If You Want To 💕</h2>
-
-            <p>
-                You don't have to open these...
-                but maybe one of them is waiting for you. 👀❤️
-            </p>
-
-            <div class="optional">
-
-                <button onclick="showChoice('choice1')">
-                    💗 If You Miss Me
-                </button>
-
-                <button onclick="showChoice('choice2')">
-                    🥹 If You Need A Smile
-                </button>
-
-                <button onclick="showChoice('choice3')">
-                    🔐 A Secret Message
-                </button>
-
-            </div>
-
-
-            <div id="choice1" class="choice-message">
-
-                <p>
-                    If you miss me, just remember...
-                    somewhere out there, there is someone
-                    who is probably thinking about you too. ❤️
-                </p>
-
-            </div>
-
-
-            <div id="choice2" class="choice-message">
-
-                <p>
-                    Smile 😊❤️
-
-                    Because your smile is one of the things
-                    that makes you incredibly special to me.
-                </p>
-
-            </div>
-
-
-            <div id="choice3" class="choice-message">
-
-                <p>
-                    🤫 My secret is...
-
-                    No matter how many people I meet,
-                    you will always be someone special
-                    in my story. ❤️
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <footer>
-
-            Made with love, just for you ❤️
-
-        </footer>
+        <br>
+
+        <p>
+            This upcoming year has not just been about time passing.
+            It has been about the moments we created together.
+            And honestly, I am grateful that you became
+            part of my story. ❤️
+        </p>
 
     </div>
 
 
-    <script>
+    <!-- BUTTONS -->
 
-        function showSection(sectionId) {
+    <div class="buttons">
 
-            const section =
-                document.getElementById(sectionId);
+        <button onclick="showSection('mainMessage')">
+            💌 Reveal My Main Message
+        </button>
 
-            if (section.style.display === "block") {
+        <button onclick="showSection('optionalMessage')">
+            ✨ Open An Optional Message
+        </button>
 
-                section.style.display = "none";
-
-            } else {
-
-                section.style.display = "block";
-
-                section.scrollIntoView({
-                    behavior: "smooth"
-                });
-
-            }
-
-        }
+    </div>
 
 
-        function showChoice(choiceId) {
+    <!-- MAIN MESSAGE -->
 
-            const choices =
-                document.querySelectorAll(".choice-message");
+    <div id="mainMessage" class="section">
 
-            choices.forEach(function(choice) {
+        <h2>My Message To You 💌</h2>
 
-                choice.style.display = "none";
+        <p>
+            I honestly don't know where this life is taking us,
+            but Babyyy, usobanuye byinshi kuri njye.
+            Kandi ndagushimira cyane kubyo byose wakoze kuri njye. ❤️
+        </p>
 
+        <br>
+
+        <p>
+            Thank you for every smile,
+            every conversation,
+            every memory,
+            and every moment we have shared.
+        </p>
+
+        <br>
+
+        <p>
+            You became someone incredibly special to me,
+            and I hope you know how much you mean to me.
+            You are the person I really want to know
+            if you are okay and if you are fine.
+        </p>
+
+        <br>
+
+        <h2>
+            Let This Be The Start, My Love ❤️🥹
+        </h2>
+
+    </div>
+
+
+    <!-- OPTIONAL MESSAGE -->
+
+    <div id="optionalMessage" class="section">
+
+        <h2>Choose One If You Want To 💕</h2>
+
+        <p>
+            You don't have to open these...
+            but maybe one of them is waiting for you. 👀❤️
+        </p>
+
+
+        <div class="optional">
+
+            <button onclick="showChoice('choice1')">
+                💗 If You Miss Me
+            </button>
+
+            <button onclick="showChoice('choice2')">
+                🥹 If You Need A Smile
+            </button>
+
+            <button onclick="showChoice('choice3')">
+                🔐 A Secret Message
+            </button>
+
+        </div>
+
+
+        <!-- CHOICE 1 -->
+
+        <div id="choice1" class="choice-message">
+
+            <p>
+                If you miss me, you know my number:
+                <strong>0792970382</strong> ❤️
+                <br>
+                And babyyy, I really love you a lot. ❤️
+            </p>
+
+        </div>
+
+
+        <!-- CHOICE 2 -->
+
+        <div id="choice2" class="choice-message">
+
+            <p>
+                Smile 😊❤️
+                <br><br>
+                Because your smile is one of the things
+                that makes you incredibly special to me.
+            </p>
+
+        </div>
+
+
+        <!-- CHOICE 3 -->
+
+        <div id="choice3" class="choice-message">
+
+            <p>
+                🤫 My secret is...
+                <br><br>
+                No matter how many people I meet,
+                you will always be someone special
+                in my story. ❤️
+            </p>
+
+        </div>
+
+
+        <!-- PROPOSAL BUTTON -->
+
+        <button onclick="showProposal()">
+            One More Question... 💍❤️
+        </button>
+
+
+        <!-- FINAL QUESTION -->
+
+        <section id="proposal" class="hidden-section">
+
+            <h2>One Last Question... 💍❤️</h2>
+
+            <p class="proposal-question">
+                Will you be my girlfriend and my wife
+                for all the years to come? 🥹❤️
+            </p>
+
+
+            <button onclick="sayYes()">
+                YES ❤️
+            </button>
+
+            <button onclick="sayNo()">
+                NO 😭
+            </button>
+
+
+            <!-- YES MESSAGE -->
+
+            <div id="yesMessage" class="hidden-message">
+
+                <h2>🥰💖💍❤️</h2>
+
+                <h3>
+                    Thank you babyyy 😭❤️
+                </h3>
+
+                <p>
+                    I promise to love you, choose you,
+                    support you, and make beautiful memories
+                    with you for all the years to come. 🥹❤️
+                </p>
+
+                <br>
+
+                <p>
+                    You are my favorite person,
+                    my love, and hopefully my forever. 💍❤️
+                </p>
+
+            </div>
+
+
+            <!-- NO MESSAGE -->
+
+            <div id="noMessage" class="hidden-message">
+
+                <h3>
+                    😭💔
+                </h3>
+
+                <p>
+                    Why did you choose NO? 🥺
+                </p>
+
+                <textarea
+                    id="noReason"
+                    placeholder="Tell me why you chose no... 🥺">
+                </textarea>
+
+                <button onclick="sendReason()">
+                    Send Answer 💌
+                </button>
+
+                <p id="reasonSent"></p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        Made with love, just for you ❤️
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // Show or hide a section
+
+    function showSection(sectionId) {
+
+        const section =
+            document.getElementById(sectionId);
+
+        if (section.style.display === "block") {
+
+            section.style.display = "none";
+
+        } else {
+
+            section.style.display = "block";
+
+            section.scrollIntoView({
+                behavior: "smooth"
             });
 
-            document.getElementById(choiceId).style.display = "block";
+        }
+
+    }
+
+
+    // Show one optional message
+
+    function showChoice(choiceId) {
+
+        const choices =
+            document.querySelectorAll(".choice-message");
+
+        choices.forEach(function (choice) {
+
+            choice.style.display = "none";
+
+        });
+
+        document.getElementById(choiceId).style.display = "block";
+
+    }
+
+
+    // Show proposal
+
+    function showProposal() {
+
+        const proposal =
+            document.getElementById("proposal");
+
+        proposal.style.display = "block";
+
+        proposal.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+
+    // YES button
+
+    function sayYes() {
+
+        document.getElementById("yesMessage").style.display = "block";
+
+        document.getElementById("noMessage").style.display = "none";
+
+    }
+
+
+    // NO button
+
+    function sayNo() {
+
+        document.getElementById("noMessage").style.display = "block";
+
+        document.getElementById("yesMessage").style.display = "none";
+
+    }
+
+
+    // Send NO answer
+
+    function sendReason() {
+
+        const reason =
+            document.getElementById("noReason").value;
+
+        if (reason.trim() === "") {
+
+            alert("Please tell me why 🥺");
+
+        } else {
+
+            document.getElementById("reasonSent").innerHTML =
+                "Okay babyy... I understand 😭❤️";
 
         }
 
+    }
 
-        function createHeart() {
 
-            const heart =
-                document.createElement("div");
+    // Floating hearts
 
-            heart.classList.add("floating-heart");
+    function createHeart() {
 
-            heart.innerHTML = "❤️";
+        const heart =
+            document.createElement("div");
 
-            heart.style.left =
-                Math.random() * 100 + "vw";
+        heart.classList.add("floating-heart");
 
-            heart.style.animationDuration =
-                Math.random() * 3 + 3 + "s";
+        heart.innerHTML = "❤️";
 
-            document.body.appendChild(heart);
+        heart.style.left =
+            Math.random() * 100 + "vw";
 
-            setTimeout(function() {
+        heart.style.animationDuration =
+            Math.random() * 3 + 3 + "s";
 
-                heart.remove();
+        document.body.appendChild(heart);
 
-            }, 6000);
+        setTimeout(function () {
 
-        }
+            heart.remove();
 
-        setInterval(createHeart, 800);
+        }, 6000);
 
-    </script>
+    }
+
+    setInterval(createHeart, 800);
+
+</script>
+```
 
 </body>
 
