@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafiki Supermarket - Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Rafiki Supermarket</h1>
+    <p>Your one-stop shop for fresh, affordable groceries</p>
+</header>
+
+<nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="products.html">Products</a>
+    <a href="purchases.html">Purchases</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+    <h2 class="section-title">Welcome</h2>
+    <p>Welcome to Rafiki Supermarket. We provide fresh fruits, vegetables, dairy products, and daily essentials at affordable prices.</p>
+
+    <!-- Slider -->
+    <div style="position:relative; width:100%; overflow:hidden; background:#fff;">
+        <img class="slide" src="https://via.placeholder.com/1600x450?text=Fresh+Produce+Everyday" style="width:100%; height:450px; object-fit:cover; display:block;">
+        <img class="slide" src="https://via.placeholder.com/1600x450?text=Quality+Groceries+You+Trust" style="width:100%; height:450px; object-fit:cover; display:none;">
+        <img class="slide" src="https://via.placeholder.com/1600x450?text=Fresh+Dairy+and+Essentials" style="width:100%; height:450px; object-fit:cover; display:none;">
+        <button onclick="prevSlide()" style="position:absolute; top:50%; left:20px; transform:translateY(-50%); background:#2e7d32; color:#fff; border:none; padding:12px 18px; border-radius:50%; cursor:pointer;">‹</button>
+        <button onclick="nextSlide()" style="position:absolute; top:50%; right:20px; transform:translateY(-50%); background:#2e7d32; color:#fff; border:none; padding:12px 18px; border-radius:50%; cursor:pointer;">›</button>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 Rafiki Supermarket. All rights reserved.</p>
+</footer>
+
+<script>
+let currentSlide = 0;
+const slides = document.getElementsByClassName("slide");
+function showSlide(index) { for(let i=0;i<slides.length;i++) slides[i].style.display="none"; slides[index].style.display="block"; }
+function nextSlide(){ currentSlide = (currentSlide+1)%slides.length; showSlide(currentSlide);}
+function prevSlide(){ currentSlide = (currentSlide-1+slides.length)%slides.length; showSlide(currentSlide);}
+</script>
+</body>
+</html>
