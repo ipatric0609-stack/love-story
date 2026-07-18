@@ -1,50 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rafiki Supermarket - Home</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            text-align: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease;
+        }
+
+        .heart {
+            font-size: 80px;
+            animation: heartbeat 1.5s infinite;
+            margin: 20px;
+        }
+
+        .story {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            margin-top: 20px;
+        }
+
+        .story p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: white;
+            color: #ff4f81;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background: #ffe1eb;
+        }
+
+        #secret {
+            display: none;
+            margin-top: 30px;
+            font-size: 24px;
+            animation: fadeIn 2s ease;
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 25px;
+            animation: floatUp 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header>
-    <h1>Rafiki Supermarket</h1>
-    <p>Your one-stop shop for fresh, affordable groceries</p>
-</header>
+    <div class="container">
 
-<nav>
-    <a href="index.html" class="active">Home</a>
-    <a href="products.html">Products</a>
-    <a href="purchases.html">Purchases</a>
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact</a>
-</nav>
+        <div class="heart">❤️</div>
 
-<div class="container">
-    <h2 class="section-title">Welcome</h2>
-    <p>Welcome to Rafiki Supermarket. We provide fresh fruits, vegetables, dairy products, and daily essentials at affordable prices.</p>
+        <h1>Our Little Love Story</h1>
 
-    <!-- Slider -->
-    <div style="position:relative; width:100%; overflow:hidden; background:#fff;">
-        <img class="slide" src="https://via.placeholder.com/1600x450?text=Fresh+Produce+Everyday" style="width:100%; height:450px; object-fit:cover; display:block;">
-        <img class="slide" src="https://via.placeholder.com/1600x450?text=Quality+Groceries+You+Trust" style="width:100%; height:450px; object-fit:cover; display:none;">
-        <img class="slide" src="https://via.placeholder.com/1600x450?text=Fresh+Dairy+and+Essentials" style="width:100%; height:450px; object-fit:cover; display:none;">
-        <button onclick="prevSlide()" style="position:absolute; top:50%; left:20px; transform:translateY(-50%); background:#2e7d32; color:#fff; border:none; padding:12px 18px; border-radius:50%; cursor:pointer;">‹</button>
-        <button onclick="nextSlide()" style="position:absolute; top:50%; right:20px; transform:translateY(-50%); background:#2e7d32; color:#fff; border:none; padding:12px 18px; border-radius:50%; cursor:pointer;">›</button>
+        <div class="story">
+
+            <p>
+                Once upon a time, two people met...
+                and somehow, out of all the people in the world,
+                our paths crossed. ❤️
+            </p>
+
+            <p>
+                I don't know if it was luck, destiny, or something
+                written in the stars...
+                but meeting you became one of the most beautiful
+                things that ever happened to me.
+            </p>
+
+            <p>
+                Every smile, every conversation, every little moment
+                with you became a memory that I never want to forget.
+            </p>
+
+            <p>
+                You are not just someone special to me.
+                You are someone who makes ordinary days feel special.
+            </p>
+
+            <button onclick="showSecret()">
+                Click for a Secret ❤️
+            </button>
+
+            <div id="secret">
+                <p>
+                    💌 My secret is...
+                </p>
+
+                <p>
+                    I may not always say it perfectly,
+                    but you mean more to me than you know.
+                    ❤️
+                </p>
+
+                <p>
+                    And if I had to choose you again,
+                    I would choose you...
+                    every single time. 🥹❤️
+                </p>
+
+                <h2>Forever isn't long enough with you. 💕</h2>
+            </div>
+
+        </div>
+
     </div>
-</div>
 
-<footer>
-    <p>&copy; 2025 Rafiki Supermarket. All rights reserved.</p>
-</footer>
+    <script>
 
-<script>
-let currentSlide = 0;
-const slides = document.getElementsByClassName("slide");
-function showSlide(index) { for(let i=0;i<slides.length;i++) slides[i].style.display="none"; slides[index].style.display="block"; }
-function nextSlide(){ currentSlide = (currentSlide+1)%slides.length; showSlide(currentSlide);}
-function prevSlide(){ currentSlide = (currentSlide-1+slides.length)%slides.length; showSlide(currentSlide);}
-</script>
+        function showSecret() {
+            document.getElementById("secret").style.display = "block";
+        }
+
+        function createHeart() {
+
+            const heart = document.createElement("div");
+
+            heart.classList.add("floating-heart");
+
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.animationDuration =
+                Math.random() * 3 + 3 + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 700);
+
+    </script>
+
 </body>
 </html>
